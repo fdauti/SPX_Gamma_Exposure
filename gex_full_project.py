@@ -172,12 +172,14 @@ class GEXAnalysisApp(QMainWindow):
         expirations = set(row[0] for row in self.data)
         sorted_expirations = sorted(expirations, key=lambda x: datetime.strptime(x, "%a %b %d %Y").date())
         
+        first_included_expiration = True
         for exp in sorted_expirations:
             exp_date = datetime.strptime(exp, "%a %b %d %Y").date()
             if exp_date >= current_date:
                 checkbox = QCheckBox(exp)
-                checkbox.setChecked(True)
+                checkbox.setChecked(first_included_expiration)
                 self.expiration_layout.addWidget(checkbox)
+                first_included_expiration = False
 
     def get_spot_price(self):
         value = self.spot_price_input.text().strip().replace(",", "")
